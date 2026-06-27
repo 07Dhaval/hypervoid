@@ -1019,6 +1019,786 @@ QUOTE
     text-transform:uppercase;
 
 }
+/* =========================================
+   RESPONSIVE START
+   1600px → 1200px
+========================================= */
+
+html{
+    overflow-x:hidden;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* Images */
+
+img{
+    max-width:100%;
+    height:auto;
+}
+
+/* Main wrapper */
+
+.main-wrap{
+
+    width:100%;
+
+    overflow:hidden;
+
+}
+
+/* Container */
+
+.clayer{
+
+    width:min(100%,1200px);
+
+}
+
+/* 1600 */
+
+@media (max-width:1600px){
+
+.clayer{
+
+    margin-left:100px;
+
+    padding-left:80px;
+
+}
+
+.vortex{
+
+    width:680px;
+
+    right:40px;
+
+    margin-right:160px;
+
+}
+
+.paper-list{
+
+    margin-left:120px;
+
+}
+
+.paper-quote p{
+
+    margin-left:120px;
+
+}
+
+.paper-quote span{
+
+    margin-left:120px;
+
+}
+
+}
+
+/* 1400 */
+
+@media (max-width:1400px){
+
+.nav-wrap{
+
+    padding:0 30px;
+
+}
+
+.clayer{
+
+    margin-left:60px;
+
+    padding-left:50px;
+
+    padding-top:160px;
+
+}
+
+.vortex{
+
+    width:620px;
+
+    right:0;
+
+    margin-right:80px;
+
+}
+
+.coin-l{
+
+    width:150px;
+
+}
+
+.coin-rb{
+
+    width:120px;
+
+}
+
+.coin-rt{
+
+    width:75px;
+
+}
+
+.cloud-left{
+
+    width:700px;
+
+}
+
+.cloud-right{
+
+    width:700px;
+
+}
+
+.paper-list{
+
+    width:600px;
+
+    margin-left:80px;
+
+}
+
+.paper-item p{
+
+    width:100%;
+
+}
+
+.paper-quote{
+
+    width:600px;
+
+}
+
+.paper-quote p{
+
+    margin-left:80px;
+
+}
+
+.paper-quote span{
+
+    margin-left:80px;
+
+}
+
+}
+
+/* 1200 */
+
+@media (max-width:1200px){
+
+.nav-wrap{
+
+    padding:0 24px;
+
+}
+
+.clayer{
+
+    margin:0 auto;
+
+    padding:150px 40px 120px;
+
+    max-width:980px;
+
+}
+
+.h-title{
+
+    font-size:64px;
+
+}
+
+.vortex{
+
+    width:520px;
+
+    right:-60px;
+
+    margin-right:0;
+
+}
+
+.coin-l{
+
+    width:120px;
+
+}
+
+.coin-rb{
+
+    width:100px;
+
+}
+
+.coin-rt{
+
+    width:60px;
+
+}
+
+.cloud-left{
+
+    width:560px;
+
+}
+
+.cloud-right{
+
+    width:560px;
+
+}
+
+.paper-list{
+
+    width:100%;
+
+    max-width:620px;
+
+    margin-left:0;
+
+}
+
+.paper-quote{
+
+    width:100%;
+
+    max-width:620px;
+
+}
+
+.paper-quote p{
+
+    margin-left:0;
+
+}
+
+.paper-quote span{
+
+    margin-left:0;
+
+}
+
+}
+/* =========================================
+   RESPONSIVE TURN 2
+   Tablet + Mobile + iPhone 13 Mini
+========================================= */
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width:991px){
+
+body{
+    cursor:auto;
+}
+
+#cRing,
+#cDot{
+    display:none;
+}
+
+.nav-links,
+.btn-connect{
+    display:none;
+}
+
+.burger{
+    display:flex;
+}
+
+.nav-wrap{
+    padding:0 18px;
+    height:64px;
+}
+
+.clayer{
+    padding:130px 24px 80px;
+}
+
+.eyebrow{
+    font-size:9px;
+}
+
+.h-title{
+    font-size:52px;
+}
+
+.h-sub{
+    width:100%;
+    max-width:400px;
+    font-size:11px;
+}
+
+.paper-buttons{
+    flex-wrap:wrap;
+}
+
+.btn-download,
+.btn-view{
+    width:220px;
+    text-align:center;
+}
+
+.paper-item h2{
+    font-size:38px;
+}
+
+.paper-item p{
+    width:100%;
+}
+
+.vortex{
+    width:420px;
+    top:80px;
+    right:50%;
+    transform:translateX(50%);
+}
+
+.coin-l{
+    width:90px;
+    left:-10px;
+}
+
+.coin-rt{
+    width:48px;
+    right:10px;
+}
+
+.coin-rb{
+    width:85px;
+    right:-10px;
+}
+
+.cloud-left{
+    width:420px;
+    left:-120px;
+}
+
+.cloud-right{
+    width:420px;
+    right:-120px;
+}
+
+.ft-in{
+    flex-direction:column;
+    gap:20px;
+}
+
+.ft-ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+.ticker-bar{
+    height:22px;
+}
+
+.tick-item{
+    font-size:8px;
+}
+
+#nav{
+    top:22px;
+}
+
+.nav-wrap{
+    padding:0 16px;
+}
+
+.clayer{
+    padding:110px 20px 60px;
+}
+
+.h-title{
+    font-size:42px;
+    line-height:.92;
+}
+
+.h-sub{
+    font-size:10px;
+    line-height:1.8;
+}
+
+.paper-buttons{
+    flex-direction:column;
+    width:100%;
+}
+
+.btn-download,
+.btn-view{
+    width:100%;
+}
+
+.paper-list{
+    width:100%;
+}
+
+.paper-item{
+    padding:22px 0;
+}
+
+.paper-item h2{
+    font-size:30px;
+}
+
+.paper-item p{
+    font-size:12px;
+    line-height:1.8;
+}
+
+.paper-quote{
+    width:100%;
+    text-align:left;
+}
+
+.paper-quote p,
+.paper-quote span{
+    margin-left:0;
+}
+
+.vortex{
+    width:300px;
+    top:120px;
+}
+
+.cloud-left,
+.cloud-right{
+    width:280px;
+}
+
+.coin-l{
+    width:70px;
+}
+
+.coin-rb{
+    width:65px;
+}
+
+.coin-rt{
+    width:38px;
+}
+
+footer{
+    padding:30px 20px;
+}
+
+.ft-logo{
+    font-size:24px;
+}
+
+}
+
+/* ===========================
+   iPhone 13 Mini (375px)
+=========================== */
+
+@media (max-width:390px){
+
+.clayer{
+    padding:100px 16px 50px;
+}
+
+.nav-wrap{
+    padding:0 12px;
+}
+
+.nav-logo{
+    font-size:22px;
+}
+
+.h-title{
+    font-size:34px;
+}
+
+.h-sub{
+    font-size:10px;
+}
+
+.paper-item h2{
+    font-size:26px;
+}
+
+.paper-item p{
+    font-size:11px;
+}
+
+.btn-download,
+.btn-view{
+    padding:12px;
+    font-size:10px;
+}
+
+.vortex{
+    width:240px;
+}
+
+.cloud-left,
+.cloud-right{
+    width:210px;
+}
+
+.coin-l{
+    width:55px;
+}
+
+.coin-rb{
+    width:50px;
+}
+
+.coin-rt{
+    width:28px;
+}
+
+.ft-ul{
+    flex-direction:column;
+    gap:10px;
+}
+
+.ft-ul a{
+    font-size:9px;
+}
+
+}
+/* =========================================
+   RESPONSIVE TURN 3
+   Final Mobile + iPhone 13 Mini
+========================================= */
+
+/* Prevent horizontal scroll */
+
+html,
+body{
+    max-width:100%;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+}
+
+/* Images */
+
+img{
+    display:block;
+    max-width:100%;
+    height:auto;
+}
+
+/* Canvas */
+
+#starcanvas{
+    width:100%;
+    height:100%;
+}
+
+/* Floating elements */
+
+.vortex,
+.coin-l,
+.coin-rt,
+.coin-rb,
+.cloud-left,
+.cloud-right{
+    pointer-events:none;
+    user-select:none;
+}
+
+/* Large phones */
+
+@media (max-width:600px){
+
+.main-wrap{
+    overflow:hidden;
+}
+
+.paper-buttons{
+    gap:12px;
+}
+
+.paper-item{
+    padding:20px 0;
+}
+
+.paper-item h2{
+    font-size:28px;
+}
+
+.paper-item p{
+    width:100%;
+    line-height:1.9;
+}
+
+.paper-quote{
+    margin-top:50px;
+    padding:30px 0;
+}
+
+.vortex{
+    width:260px;
+    top:140px;
+    right:50%;
+    transform:translateX(50%);
+    opacity:.45;
+}
+
+.cloud-left{
+    left:-90px;
+    bottom:0;
+    width:230px;
+}
+
+.cloud-right{
+    right:-90px;
+    bottom:0;
+    width:230px;
+}
+
+.coin-l{
+    width:50px;
+    left:-10px;
+}
+
+.coin-rt{
+    width:26px;
+    right:6px;
+}
+
+.coin-rb{
+    width:50px;
+    right:-8px;
+}
+
+}
+
+/* iPhone 13 Mini */
+
+@media (max-width:375px){
+
+body{
+    font-size:14px;
+}
+
+.nav-wrap{
+    padding:0 10px;
+}
+
+.h-title{
+    font-size:32px;
+    line-height:.9;
+}
+
+.h-sub{
+    font-size:9px;
+}
+
+.paper-buttons{
+    margin:30px 0;
+}
+
+.btn-download,
+.btn-view{
+    width:100%;
+    padding:12px;
+    font-size:10px;
+}
+
+.paper-item h2{
+    font-size:24px;
+}
+
+.paper-item p{
+    font-size:11px;
+}
+
+.paper-quote p{
+    font-size:12px;
+}
+
+.paper-quote span{
+    font-size:9px;
+}
+
+.vortex{
+    width:220px;
+}
+
+.cloud-left,
+.cloud-right{
+    width:180px;
+}
+
+.coin-l{
+    width:42px;
+}
+
+.coin-rt{
+    width:24px;
+}
+
+.coin-rb{
+    width:42px;
+}
+
+footer{
+    padding:24px 16px;
+}
+
+.ft-logo{
+    font-size:22px;
+}
+
+.ft-ul{
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+}
+
+.ft-ul a{
+    font-size:9px;
+}
+
+}
+
+/* Landscape phones */
+
+@media (max-height:500px) and (orientation:landscape){
+
+.clayer{
+    padding-top:90px;
+}
+
+.vortex{
+    width:240px;
+}
+
+.cloud-left,
+.cloud-right{
+    width:180px;
+}
+
+footer{
+    padding:20px;
+}
+
+}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

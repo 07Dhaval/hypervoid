@@ -865,6 +865,406 @@
         display: none;
       }
     }
+    /* =========================================================
+   RESPONSIVE PART 1
+   (Add at END of your CSS)
+========================================================= */
+
+/* =========================
+   Laptop
+========================= */
+
+@media (max-width:1400px){
+
+.nav-wrap{
+    padding:0 30px;
+}
+
+.clayer{
+    margin-left:80px;
+    padding:170px 40px 140px;
+}
+
+.vortex{
+    width:620px;
+    right:20px;
+    margin-right:0;
+}
+
+.phases{
+    margin-left:0;
+}
+
+.cloud-left,
+.cloud-right{
+    width:700px;
+}
+
+}
+
+
+/* =========================
+   1200px
+========================= */
+
+@media (max-width:1200px){
+
+.nav-wrap{
+    padding:0 24px;
+}
+
+.clayer{
+    margin:0 auto;
+    padding:160px 35px 120px;
+    max-width:1000px;
+}
+
+.h-title{
+    font-size:64px;
+}
+
+.vortex{
+
+    width:520px;
+
+    right:-80px;
+
+    margin-right:0;
+
+}
+
+.coin-l{
+
+    width:130px;
+
+}
+
+.coin-rb{
+
+    width:110px;
+
+}
+
+.coin-rt{
+
+    width:70px;
+
+}
+
+.cloud-left,
+.cloud-right{
+
+    width:560px;
+
+}
+
+.phases{
+
+    width:100%;
+
+    max-width:650px;
+
+    margin-left:0;
+
+}
+
+}
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width:991px){
+
+.nav-links{
+    display:none;
+}
+
+.btn-connect{
+    display:none;
+}
+
+.burger{
+    display:flex;
+}
+
+.nav-wrap{
+    padding:0 20px;
+}
+
+.clayer{
+
+    margin:0;
+
+    padding:140px 24px 100px;
+
+}
+
+.h-title{
+
+    font-size:54px;
+
+}
+
+.h-sub{
+
+    max-width:100%;
+
+}
+
+.vortex{
+
+    width:420px;
+
+    right:-120px;
+
+}
+
+.coin-l{
+
+    width:90px;
+
+}
+
+.coin-rb{
+
+    width:90px;
+
+}
+
+.coin-rt{
+
+    width:55px;
+
+}
+
+.cloud-left,
+.cloud-right{
+
+    width:420px;
+
+}
+
+.phases{
+
+    width:100%;
+
+    margin-top:60px;
+
+}
+
+.ph-title{
+
+    font-size:34px;
+
+}
+
+}
+/* =========================================================
+   RESPONSIVE PART 2
+   Mobile + iPhone 13 Mini
+========================================================= */
+
+@media (max-width:768px){
+
+/* Navbar */
+
+#nav{
+    top:22px;
+}
+
+.nav-wrap{
+    height:64px;
+    padding:0 16px;
+}
+
+.nav-logo{
+    font-size:24px;
+}
+
+.mobile-drop{
+    width:100%;
+}
+
+/* Hero */
+
+.clayer{
+    margin:0;
+    padding:120px 20px 80px;
+}
+
+.eyebrow{
+    font-size:10px;
+}
+
+.h-title{
+    font-size:46px;
+    line-height:.9;
+}
+
+.h-sub{
+    width:100%;
+    max-width:320px;
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* Vortex */
+
+.vortex{
+    width:320px;
+    right:50%;
+    transform:translateX(50%);
+    top:180px;
+    margin-right:0;
+    opacity:.45;
+}
+
+/* Coins */
+
+.coin-l{
+    width:70px;
+    left:-15px;
+    top:170px;
+}
+
+.coin-rt{
+    width:38px;
+    right:10px;
+    top:135px;
+}
+
+.coin-rb{
+    width:70px;
+    right:-10px;
+    bottom:180px;
+    top:auto;
+}
+
+/* Clouds */
+
+.cloud-left{
+    width:280px;
+    left:-120px;
+    bottom:0;
+}
+
+.cloud-right{
+    width:280px;
+    right:-120px;
+    bottom:0;
+}
+
+/* Phases */
+
+.phases{
+    width:100%;
+    margin-top:40px;
+}
+
+.ph{
+    padding:22px 0;
+}
+
+.ph.active{
+    padding:24px 18px;
+}
+
+.ph-title{
+    font-size:28px;
+}
+
+.ph-meta{
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.ph-ul li{
+    font-size:12px;
+}
+
+/* Footer */
+
+.footer-in{
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+}
+
+.footer-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+}
+
+}
+
+
+/* =========================================================
+   iPhone 13 Mini (375px)
+========================================================= */
+
+@media (max-width:390px){
+
+.clayer{
+    padding:105px 16px 70px;
+}
+
+.nav-wrap{
+    padding:0 14px;
+}
+
+.nav-logo{
+    font-size:22px;
+}
+
+.h-title{
+    font-size:38px;
+}
+
+.h-sub{
+    font-size:11px;
+}
+
+.vortex{
+    width:250px;
+}
+
+.coin-l{
+    width:55px;
+}
+
+.coin-rt{
+    width:30px;
+}
+
+.coin-rb{
+    width:55px;
+}
+
+.cloud-left,
+.cloud-right{
+    width:220px;
+}
+
+.ph-title{
+    font-size:24px;
+}
+
+.ph-ul li{
+    font-size:11px;
+}
+
+.footer-links{
+    gap:12px;
+}
+
+.footer-links a{
+    font-size:11px;
+}
+
+}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

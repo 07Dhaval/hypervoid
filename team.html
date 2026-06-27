@@ -1375,6 +1375,502 @@ font-size:38px;
 }
 
 }
+/* ==========================================================
+   RESPONSIVE PART 5
+   TEAM PAGE
+========================================================== */
+
+/* ---------- 1400px ---------- */
+
+@media (max-width:1400px){
+
+.team-hero{
+    max-width:1100px;
+    margin:0 auto;
+    padding:150px 40px 0;
+}
+
+.team-grid{
+    width:100%;
+    max-width:1200px;
+    padding:0 40px;
+}
+
+}
+
+/* ---------- 1200px ---------- */
+
+@media (max-width:1200px){
+
+.team-hero{
+    margin:0 auto;
+    padding:150px 30px 0;
+}
+
+.team-title{
+    font-size:60px;
+}
+
+.team-grid{
+
+    width:100%;
+
+    max-width:1000px;
+
+    padding:0 30px;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:28px;
+
+}
+
+.team-image{
+
+    height:300px;
+
+}
+
+.team-footer{
+
+    padding:0 30px;
+
+}
+
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:991px){
+
+.team-hero{
+
+    padding:140px 24px 0;
+
+}
+
+.team-title{
+
+    font-size:52px;
+
+}
+
+.team-sub{
+
+    max-width:500px;
+
+}
+
+.team-grid{
+
+    grid-template-columns:1fr;
+
+    max-width:700px;
+
+    padding:0 24px;
+
+}
+
+.team-card{
+
+    width:100%;
+
+}
+
+.team-image{
+
+    height:360px;
+
+}
+
+.team-info{
+
+    padding:26px;
+
+}
+
+.team-footer{
+
+    margin:80px auto;
+
+}
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+.team-hero{
+
+    padding:120px 20px 0;
+
+    text-align:left;
+
+}
+
+.hero-tag{
+
+    font-size:10px;
+
+}
+
+.team-title{
+
+    font-size:42px;
+
+    line-height:.92;
+
+}
+
+.team-sub{
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+.team-divider{
+
+    width:80px;
+
+    margin:40px auto;
+
+}
+
+.team-grid{
+
+    padding:0 20px;
+
+    gap:24px;
+
+}
+
+.team-image{
+
+    height:280px;
+
+}
+
+.team-info{
+
+    padding:22px;
+
+}
+
+.team-info h3{
+
+    font-size:32px;
+
+}
+
+.team-info h4{
+
+    font-size:10px;
+
+}
+
+.team-info p{
+
+    font-size:12px;
+
+}
+
+.team-social{
+
+    gap:12px;
+
+}
+
+.team-social a{
+
+    width:38px;
+
+    height:38px;
+
+}
+
+.team-footer{
+
+    padding:0 20px;
+
+}
+
+.team-footer p{
+
+    font-size:32px;
+
+}
+
+}
+
+/* ---------- iPhone 13 Mini ---------- */
+
+@media (max-width:390px){
+
+.team-hero{
+
+    padding:105px 16px 0;
+
+}
+
+.team-title{
+
+    font-size:34px;
+
+}
+
+.team-sub{
+
+    font-size:12px;
+
+}
+
+.team-grid{
+
+    padding:0 16px;
+
+}
+
+.team-image{
+
+    height:240px;
+
+}
+
+.team-info{
+
+    padding:18px;
+
+}
+
+.team-info h3{
+
+    font-size:28px;
+
+}
+
+.team-info p{
+
+    font-size:11px;
+
+}
+
+.team-footer p{
+
+    font-size:26px;
+
+}
+
+}
+/* ==========================================================
+   RESPONSIVE PART 6
+   GLOBAL FIXES
+   (Paste at END of your CSS)
+========================================================== */
+
+/* ---------- Large Laptop ---------- */
+
+@media (max-width:1400px){
+
+    .nav-wrap,
+    .ft-in{
+        max-width:1200px;
+        padding-left:30px;
+        padding-right:30px;
+    }
+
+}
+
+/* ---------- Laptop ---------- */
+
+@media (max-width:1200px){
+
+    .nav-wrap{
+        padding:0 24px;
+    }
+
+    .nav-links{
+        gap:24px;
+    }
+
+    .ft-ul{
+        gap:18px;
+    }
+
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:991px){
+
+    body{
+        cursor:auto;
+    }
+
+    #cRing,
+    #cDot{
+        display:none;
+    }
+
+    .burger{
+        display:flex;
+    }
+
+    .nav-links,
+    .btn-connect{
+        display:none;
+    }
+
+    .nav-wrap{
+        height:64px;
+        padding:0 18px;
+    }
+
+    .nav-logo{
+        font-size:24px;
+    }
+
+    .mobile-drop{
+        width:100%;
+    }
+
+    .ticker-inner{
+        animation-duration:20s;
+    }
+
+    .ft-in{
+        flex-direction:column;
+        gap:24px;
+        text-align:center;
+    }
+
+    .ft-ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+    html,
+    body{
+        overflow-x:hidden;
+    }
+
+    .ticker-bar{
+        height:22px;
+    }
+
+    .tick-item{
+        font-size:9px;
+    }
+
+    #nav{
+        top:22px;
+    }
+
+    .nav-wrap{
+        padding:0 16px;
+    }
+
+    .nav-logo{
+        font-size:22px;
+    }
+
+    .mobile-drop{
+        padding:20px;
+    }
+
+    .mdl{
+        font-size:13px;
+    }
+
+    .btn-connect-m{
+        width:100%;
+    }
+
+    footer{
+        padding:30px 18px;
+    }
+
+    .ft-logo{
+        font-size:24px;
+    }
+
+    .ft-ul{
+        gap:12px;
+    }
+
+    .ft-ul a{
+        font-size:10px;
+    }
+
+}
+
+/* ---------- iPhone 13 Mini ---------- */
+
+@media (max-width:390px){
+
+    .nav-wrap{
+        padding:0 12px;
+    }
+
+    .nav-logo{
+        font-size:20px;
+    }
+
+    .ticker-bar{
+        height:20px;
+    }
+
+    .tick-item{
+        font-size:8px;
+    }
+
+    .mobile-drop{
+        padding:16px;
+    }
+
+    .mdl{
+        font-size:12px;
+        padding:12px 0;
+    }
+
+    .ft-logo{
+        font-size:22px;
+    }
+
+    .ft-ul{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .ft-ul a{
+        font-size:9px;
+        letter-spacing:2px;
+    }
+
+}
+
+/* ---------- Landscape Phones ---------- */
+
+@media (max-height:500px) and (orientation:landscape){
+
+    .mobile-drop{
+        max-height:70vh;
+        overflow-y:auto;
+    }
+
+    footer{
+        padding:20px;
+    }
+
+}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
