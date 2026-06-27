@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>$VOID — HYPER VOID</title>
+<link
+      rel="shortcut icon"
+      href="./assets/images/logo.png"
+      type="image/x-icon"
+    />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">$VOID</div>
+  <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- CUSTOM CURSOR (desktop only) -->
+<div id="cRing"></div>
+<div id="cDot"></div>
+
+<!-- ═══════════════════════════════════
+     TICKER
+════════════════════════════════════ -->
+<div class="ticker">
+  <div class="ticker-belt" id="tickerBelt">
+    <span>$VOID IS LIVE</span><b>✦</b>
+    <span>MARKET CAP: $69M</span><b>✦</b>
+    <span>LIQUIDITY LOCKED</span><b>✦</b>
+    <span>0% TAXES</span><b>✦</b>
+    <span>420.69% APY</span><b>✦</b>
+    <span>NOT FINANCIAL ADVICE</span><b>✦</b>
+    <span>$VOID IS LIVE</span><b>✦</b>
+    <span>MARKET CAP: $69M</span><b>✦</b>
+    <span>LIQUIDITY LOCKED</span><b>✦</b>
+    <span>0% TAXES</span><b>✦</b>
+    <span>420.69% APY</span><b>✦</b>
+    <span>NOT FINANCIAL ADVICE</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<header id="nav">
+  <div class="nav-wrap">
+    <div class="nav-logo">$VOID</div>
+    <nav class="nav-links" id="navLinks">
+      <!-- <a href="#" class="nl">TOKENOMICS</a> -->
+      <a href="roadmap.html" class="nl">ROADMAP</a>
+      <a href="whitepaper.html" class="nl">WHITEPAPER</a>
+      <a href="team.html" class="nl">TEAM</a>
+      <a href="faq.html" class="nl">FAQ</a>
+      <a href="staking.html" class="nl">STAKING</a>
+    </nav>
+    <a href="contact.html" class="btn-connect" id="connectBtn">
+    CONNECT
+</a>
+    <button class="burger" id="burger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Mobile dropdown -->
+  <div class="mobile-drop closed" id="mobileDrop">
+    <!-- <a href="#" class="mdl">TOKENOMICS</a> -->
+    <a href="roadmap.html" class="mdl">ROADMAP</a>
+    <a href="whitepaper.html" class="mdl">WHITEPAPER</a>
+    <a href="team.html" class="mdl">TEAM</a>
+    <a href="faq.html" class="mdl">FAQ</a>
+    <a href="staking.html" class="mdl">STAKING</a>
+    <a href="contact.html" class="btn-connect" id="connectBtn">
+    CONNECT
+</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Background acid glow -->
+  <div class="hero-bg-glow"></div>
+
+  <!-- Vortex / black-hole — sits BEHIND the title -->
+  <div class="vortex-wrap" id="vortexWrap">
+    <img src="assets/images/image 2.png" class="vortex-img" id="vortexImg" alt="">
+  </div>
+
+  <!-- Left coin -->
+  <img src="assets/images/coin-left.png" class="coin coin-l" id="coinL" alt="">
+
+  <!-- HERO CONTENT: rugproof → title → cult → desc → buttons -->
+  <div class="hero-body">
+
+    <div class="rugproof-row">
+      <div class="rugproof" id="rp">100% RUGPROOF</div>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      <span class="ht-line ht-hyper" id="htHyper">HYPER</span>
+      <span class="ht-line ht-void"  id="htVoid">VOID</span>
+    </h1>
+
+    <!-- <div class="cult-row" id="cultRow">
+      <img src="assets/images/Join the cult.png" class="cult-img" alt="JOIN THE CULT">
+    </div> -->
+
+    <p class="hero-desc" id="heroDesc">
+      The only token designed to reach zero and<br class="br-d">
+      stay there. Just kidding. Or are we? Buy the<br class="br-d">
+      dip, touch grass, repeat.
+    </p>
+
+    <div class="hero-btns" id="heroBtns">
+      <button class="btn-primary">BUY NOW</button>
+      <button class="btn-secondary">STAKE</button>
+    </div>
+
+  </div>
+
+  <!-- Cloud images - bottom left/right bleeding out of hero -->
+  <img src="assets/images/image 4.png" class="hero-cloud cl-left"  id="clLeft"  alt="">
+  <img src="assets/images/image 5.png" class="hero-cloud cl-right" id="clRight" alt="">
+
+</section>
+
+<!-- ═══════════════════════════════════
+     STATS + EXPLORE (shared cloud bg)
+════════════════════════════════════ -->
+<div id="lowerWrap">
+
+  <!-- Continuous cloud bg for both sections -->
+  <img src="assets/images/image 4.png" class="lc lc-left"  alt="">
+  <img src="assets/images/image 5.png" class="lc lc-right" alt="">
+
+  <!-- Right coin floating over explore -->
+  <img src="assets/images/coin-right.png" class="coin coin-r" id="coinR" alt="">
+
+  <!-- ── STATS ── -->
+  <section id="stats">
+    <div class="stat" id="s1">
+      <div class="stat-lbl">MARKET CAP</div>
+      <div class="stat-val">$69M</div>
+    </div>
+    <div class="stat" id="s2">
+      <div class="stat-lbl">HOLDERS</div>
+      <div class="stat-val">42,069</div>
+    </div>
+    <div class="stat" id="s3">
+      <div class="stat-lbl">TOTAL SUPPLY</div>
+      <div class="stat-val">1Q</div>
+    </div>
+    <div class="stat" id="s4">
+      <div class="stat-lbl">APY</div>
+      <div class="stat-val">420.69%</div>
+    </div>
+  </section>
+
+  <!-- ── EXPLORE ── -->
+  <section id="explore">
+    <div class="explore-in">
+      <h2 class="explore-ttl" id="exploreTtl">EXPLORE</h2>
+      <div class="cards">
+
+        <div class="card" data-i="0">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">TOKENOMICS</h3>
+          <p class="card-sub">The math of madness.</p>
+        </div>
+
+        <div class="card" data-i="1">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">ROADMAP</h3>
+          <p class="card-sub">The inevitable timeline.</p>
+        </div>
+
+        <div class="card" data-i="2">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">WHITEPAPER</h3>
+          <p class="card-sub">Real words. Probably.</p>
+        </div>
+
+        <div class="card" data-i="3">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">TEAM</h3>
+          <p class="card-sub">Shadowy super coders.</p>
+        </div>
+
+        <div class="card" data-i="4">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">FAQ</h3>
+          <p class="card-sub">Questions nobody asked.</p>
+        </div>
+
+        <div class="card" data-i="5">
+          <div class="card-tag">+ READ</div>
+          <h3 class="card-name">STAKING</h3>
+          <p class="card-sub">Lock it. Forget it.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /lowerWrap -->
+
+<!-- ═══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-in">
+    <div class="footer-logo">$VOID</div>
+    <div class="footer-links">
+      <a href="#">TWITTER</a>
+      <a href="#">TELEGRAM</a>
+      <a href="#">DISCORD</a>
+      <a href="#">CONTRACT</a>
+    </div>
+    <div class="footer-copy">NOT FINANCIAL ADVICE. ©2025 HYPER VOID.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

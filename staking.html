@@ -1,0 +1,2418 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$VOID — Roadmap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+  <style>
+    :root {
+      --acid: #c8ff00;
+      --wht: #ffffff;
+      --bdr: rgba(255, 255, 255, 0.08);
+
+      --ticker: 22px;
+      --nav: 72px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: "Space Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    /* TICKER */
+    .ticker-bar {
+      background: #c8ff00;
+      height: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: tickscroll 28s linear infinite;
+    }
+
+    .tick-item {
+      font-family: "Space Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #000;
+      padding: 0 0 0 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tick-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #000;
+      opacity: 0.3;
+      flex-shrink: 0;
+    }
+
+    @keyframes tickscroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* NAVBAR */
+    #nav {
+      position: fixed;
+      top: var(--ticker);
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition:
+        background 0.4s,
+        backdrop-filter 0.4s;
+      background: rgba(0, 0, 0, 0);
+    }
+
+    #nav.scrolled {
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: var(--nav);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--wht);
+      user-select: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .nl {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.75);
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    .nl::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--acid);
+      transition: width 0.3s;
+    }
+
+    .nl:hover {
+      color: #fff;
+    }
+
+    .nl:hover::after {
+      width: 100%;
+    }
+
+    .btn-conn {
+      background: #c8ff00;
+      color: #000;
+      font-family: "Space Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      padding: 9px 20px;
+      cursor: pointer;
+    }
+
+    .btn-conn:hover {
+      background: #d8ff20;
+    }
+
+    /* MAIN WRAPPER */
+    .main-wrap {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #000 url("assets/images/Background+Border.png") center top/cover no-repeat;
+    }
+
+    .main-wrap::before {
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+
+      top: 120px;
+
+      width: 700px;
+
+      height: 700px;
+
+      transform: translateX(-50%);
+
+      background: radial-gradient(circle,
+          rgba(200, 255, 0, 0.08),
+          transparent 70%);
+
+      filter: blur(70px);
+
+      pointer-events: none;
+    }
+
+    /* STARS */
+    #starcanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* COIN LEFT */
+    .coin-l {
+      position: absolute;
+      left: 25px;
+
+      top: 135px;
+
+      width: 170px;
+
+      transform: rotate(-18deg);
+      z-index: 10;
+      pointer-events: none;
+      animation: fcoin 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(200, 255, 0, 0.3));
+    }
+
+    /* COIN RIGHT TOP (small) */
+    .coin-rt {
+      position: absolute;
+      right: 60px;
+      top: 80px;
+      width: 90px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fcoin 5.5s ease-in-out infinite;
+      animation-delay: 0.9s;
+      filter: drop-shadow(0 0 14px rgba(200, 255, 0, 0.28));
+    }
+
+    /* COIN RIGHT BOTTOM (large) */
+    .coin-rb {
+      position: absolute;
+      right: 15px;
+      top: 390px;
+      width: 136px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fcoin 7s ease-in-out infinite;
+      animation-delay: 2s;
+      filter: drop-shadow(0 0 20px rgba(200, 255, 0, 0.3));
+    }
+
+    @keyframes fcoin {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      35% {
+        transform: translateY(-15px) rotate(3deg);
+      }
+
+      70% {
+        transform: translateY(8px) rotate(-2deg);
+      }
+    }
+
+    @keyframes vspin {
+      from {
+        transform: rotate(0);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .cloud-left {
+      position: absolute;
+
+      left: -10px;
+
+      bottom: -10px;
+
+      width: 850px;
+
+      z-index: 6;
+
+      pointer-events: none;
+    }
+
+    .cloud-right {
+      position: absolute;
+
+      right: -10px;
+
+      bottom: -10px;
+
+      width: 850px;
+
+      z-index: 6;
+
+      pointer-events: none;
+    }
+
+    /* CONTENT */
+    .clayer {
+      position: relative;
+      z-index: 20;
+      margin-left: 180px;
+      padding: 170px 0 160px 120px;
+      max-width: 1440px;
+    }
+
+    /* HERO */
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c8ff00;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fup 0.5s 0.05s forwards;
+    }
+
+    .eyebrow::before {
+      content: "// ";
+      opacity: 0.5;
+    }
+
+    .h-title {
+      font-family: "Bebas Neue", cursive;
+      font-size: 70px;
+      line-height: 0.85;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      position: relative;
+      opacity: 0;
+      animation: fup 0.6s 0.15s forwards;
+    }
+
+    .h-sub {
+      font-size: 11px;
+      color: #7a8a6a;
+      margin-top: 13px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fup 0.6s 0.28s forwards;
+    }
+
+    @keyframes fup {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* GLITCH */
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    .glitch::before {
+      color: #c8ff00;
+      clip-path: polygon(0 20%, 100% 20%, 100% 38%, 0 38%);
+      animation: gb 5s steps(1) infinite;
+    }
+
+    .glitch::after {
+      color: rgba(220, 50, 50, 0.5);
+      clip-path: polygon(0 60%, 100% 60%, 100% 78%, 0 78%);
+      animation: ga 5s steps(1) infinite;
+    }
+
+    @keyframes gb {
+
+      0%,
+      88%,
+      100% {
+        opacity: 0;
+        transform: none;
+      }
+
+      90% {
+        opacity: 0.7;
+        transform: translateX(-4px);
+      }
+
+      92% {
+        opacity: 0.4;
+        transform: translateX(3px);
+      }
+
+      94% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes ga {
+
+      0%,
+      89%,
+      100% {
+        opacity: 0;
+        transform: none;
+      }
+
+      91% {
+        opacity: 0.5;
+        transform: translateX(5px);
+      }
+
+      93% {
+        opacity: 0.25;
+        transform: translateX(-2px);
+      }
+
+      95% {
+        opacity: 0;
+      }
+    }
+
+    /* PHASES */
+    .phases {
+      margin-top: 90px;
+      margin-left: 100px;
+      display: flex;
+      flex-direction: column;
+      width: 620px;
+    }
+
+    .badge {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid;
+      line-height: 1.7;
+    }
+
+    .b-done {
+      border-color: #3a4a30;
+      color: #4a5e3a;
+    }
+
+    .b-live {
+      border-color: #c8ff00;
+      color: #c8ff00;
+      background: rgba(200, 255, 0, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(200, 255, 0, 0.2),
+          transparent);
+      animation: shim 2s linear infinite;
+    }
+
+    @keyframes shim {
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(200%);
+      }
+    }
+
+    .b-plan {
+      border-color: #3a4a30;
+      color: #4a5e3a;
+    }
+
+    .b-mfst {
+      border-color: rgba(200, 255, 0, 0.3);
+      color: #98c238;
+    }
+
+    /* dash under p1 */
+
+    /* FOOTER */
+    footer {
+      background: #000;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 22px 40px;
+    }
+
+    .ft-in {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ft-logo {
+      font-family: "Bebas Neue", cursive;
+      font-size: 28px;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    .ft-ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .ft-ul a {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .ft-ul a:hover {
+      color: #c8ff00;
+    }
+
+    /* SCANLINES */
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 3px,
+          rgba(0, 0, 0, 0.022) 3px,
+          rgba(0, 0, 0, 0.022) 4px);
+    }
+
+    /* Mobile dropdown */
+    .mobile-drop {
+      background: rgba(0, 0, 0, 0.97);
+      border-top: 1px solid var(--bdr);
+      padding: 24px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition:
+        max-height 0.35s ease,
+        opacity 0.3s;
+      max-height: 600px;
+      opacity: 1;
+      overflow: hidden;
+    }
+
+    .mobile-drop.closed {
+      max-height: 0;
+      opacity: 0;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .mdl {
+      display: block;
+      padding: 14px 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.75);
+      border-bottom: 1px solid var(--bdr);
+      transition: color 0.2s;
+    }
+
+    .mdl:hover {
+      color: var(--acid);
+    }
+
+    .btn-connect-m {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      font-size: 13px;
+      cursor: auto;
+    }
+
+    .btn-connect {
+      background: var(--acid);
+      color: #000;
+      border: none;
+      border-radius: 0;
+      padding: 13px 28px;
+      font-family: "Oswald", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        box-shadow 0.3s,
+        transform 0.25s;
+    }
+
+    .btn-connect:hover {
+      box-shadow: 0 0 22px rgba(217, 255, 0, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ===========================
+   BURGER MENU
+=========================== */
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .burger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #fff;
+      margin: 6px auto;
+      transition: 0.35s ease;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 991px) {
+      .nav-links {
+        display: none;
+      }
+
+      .btn-connect {
+        display: none;
+      }
+
+      .burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+
+    /* ===========================
+   CUSTOM CURSOR
+=========================== */
+
+    body {
+      cursor: none;
+    }
+
+    #cRing {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 42px;
+      height: 42px;
+      border: 2px solid #c8ff00;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 99999;
+      transition:
+        width 0.25s,
+        height 0.25s,
+        border-color 0.25s;
+    }
+
+    #cDot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 6px;
+      background: #c8ff00;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 100000;
+    }
+
+    #cRing.big {
+      width: 70px;
+      height: 70px;
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        cursor: auto;
+      }
+
+      #cRing,
+      #cDot {
+        display: none;
+      }
+    }
+
+    /* =========================================================
+   FAQ HERO
+========================================================= */
+
+    .faq-hero {
+      position: relative;
+      z-index: 20;
+
+      max-width: 1200px;
+      margin: auto;
+      margin-left: 300px;
+      padding-top: 140px;
+    }
+
+    .faq-label {
+      color: #d9ff00;
+
+      font-size: 11px;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 18px;
+    }
+
+    .faq-title {
+      font-family:"Oswald",sans-serif;
+
+      font-size: 70px;
+
+      font-weight: 400;
+
+      line-height: 0.9;
+
+      text-transform: uppercase;
+
+      color: #fff;
+    }
+
+    .faq-sub {
+      margin-top: 22px;
+
+      color: #8f8f8f;
+
+      font-size: 18px;
+
+      letter-spacing: 1px;
+    }
+
+    /* =========================================================
+   FAQ CONTAINER
+========================================================= */
+
+    .faq-wrap {
+      position: relative;
+      z-index: 20;
+
+      width: 760px;
+
+      margin: 80px auto 140px;
+    }
+
+    /* =========================================================
+   FAQ ITEM
+========================================================= */
+
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.75);
+
+      margin-bottom: 14px;
+
+      background: rgba(0, 0, 0, 0.25);
+
+      transition: 0.35s;
+
+      overflow: hidden;
+    }
+
+    .faq-item:hover {
+      border-color: #d9ff00;
+
+      box-shadow: 0 0 22px rgba(217, 255, 0, 0.15);
+    }
+
+    /* =========================================================
+   QUESTION
+========================================================= */
+
+    .faq-head {
+      width: 100%;
+
+      background: none;
+
+      border: none;
+
+      color: #fff;
+
+      cursor: pointer;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 24px 28px;
+
+      font-family: "Oswald", sans-serif;
+
+      font-size: 22px;
+
+      letter-spacing: 1px;
+
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+   PLUS
+========================================================= */
+
+    .faq-icon {
+      color: #d9ff00;
+
+      font-size: 26px;
+
+      transition: 0.35s;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* =========================================================
+   ANSWER
+========================================================= */
+
+    .faq-body {
+      max-height: 0;
+
+      overflow: hidden;
+
+      transition: max-height 0.45s ease;
+    }
+
+    .faq-item.active .faq-body {
+      max-height: 220px;
+    }
+
+    .faq-body p {
+      padding: 0 28px 28px;
+
+      color: #999;
+
+      line-height: 1.8;
+
+      font-size: 15px;
+    }
+
+    /* =========================================================
+   ACTIVE ITEM
+========================================================= */
+
+    .faq-item.active {
+      border-color: #d9ff00;
+
+      background: rgba(217, 255, 0, 0.05);
+    }
+
+    /* =========================================================
+   MOBILE
+========================================================= */
+
+    @media (max-width: 900px) {
+      .faq-wrap {
+        width: 92%;
+      }
+
+      .faq-title {
+        font-size: 62px;
+      }
+
+      .faq-sub {
+        font-size: 15px;
+      }
+
+      .faq-head {
+        font-size: 17px;
+
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .faq-title {
+        font-size: 48px;
+
+        line-height: 1;
+      }
+
+      .faq-label {
+        font-size: 10px;
+      }
+
+      .faq-sub {
+        font-size: 14px;
+      }
+
+      .faq-head {
+        font-size: 15px;
+      }
+
+      .faq-body p {
+        font-size: 14px;
+      }
+    }
+
+    /* =========================================================
+   STAKING HERO
+========================================================= */
+
+    .stake-hero {
+      width: 1200px;
+      margin: 0 auto;
+      padding-top: 190px;
+      padding-bottom: 90px;
+      margin-left: 300px;
+    }
+
+    .stake-label {
+      color: #d9ff00;
+
+      font-size: 11px;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 18px;
+    }
+
+    .stake-title {
+      font-family: "Oswald", sans-serif;
+
+      font-size: 70px;
+      line-height: 0.82;
+      letter-spacing: -2px;
+
+      line-height: 0.88;
+
+      text-transform: uppercase;
+
+      color: #fff;
+    }
+
+    .stake-sub {
+      margin-top: 18px;
+
+      color: #8e8e8e;
+
+      font-size: 17px;
+
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+   STATS BAR
+========================================================= */
+
+    .stake-stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Top line */
+.stake-stats::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: rgba(255,255,255,.75);
+    transform: translateX(-50%);
+    animation: lineGrow 1.2s ease forwards;
+}
+
+/* Bottom line */
+.stake-stats::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: rgba(255,255,255,.75);
+    transform: translateX(-50%);
+    animation: lineGrow 1.2s ease forwards;
+}
+
+@keyframes lineGrow {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+    .stat {
+      padding: 34px 18px 38px;
+
+      border-right: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-top {
+      display: block;
+
+      color: rgba(255, 255, 255, 0.75);;
+
+      font-size: 16px;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 12px;
+    }
+
+    .stat h3 {
+      color: #fff;
+
+      font-size: 48px;
+
+      font-family: "Oswald", sans-serif;
+    }
+
+    /* =========================================================
+   GREEN AREA
+========================================================= */
+
+    .terminal-area {
+      background: #d9ff00;
+
+      padding: 95px 0 150px;
+    }
+
+    /* =========================================================
+   TERMINAL
+========================================================= */
+
+    .terminal {
+      width: 980px;
+
+      margin: auto;
+
+      background: #efefef;
+
+      border: 4px solid #000;
+
+      box-shadow:
+        12px 12px 0 #000,
+        0 0 40px rgba(0, 0, 0, 0.25);
+
+      padding: 30px;
+    }
+
+    .terminal-top {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+    }
+
+    .terminal-top h2 {
+      color: #111;
+
+      font-size: 58px;
+
+      line-height: 1;
+    }
+
+    .terminal-top p {
+      color: #666;
+
+      margin-top: 8px;
+    }
+
+    .balance {
+      text-align: right;
+    }
+
+    .balance span {
+      display: block;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+
+      color: #666;
+    }
+
+    .balance h3 {
+      font-size: 42px;
+
+      color: #111;
+    }
+
+    /* =========================================================
+   TABS
+========================================================= */
+
+    .stake-tabs {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      margin: 35px 0;
+    }
+
+    .tab {
+      height: 52px;
+
+      background: #fff;
+
+      border: 2px solid #000;
+
+      cursor: pointer;
+
+      font-family: "Oswald", sans-serif;
+
+      transition: 0.35s;
+    }
+
+    .tab.active {
+      background: #111;
+
+      color: #d9ff00;
+    }
+
+    /* =========================================================
+   TERMINAL GRID
+========================================================= */
+
+    .terminal-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 30px;
+    }
+
+    .stake-box label {
+      display: block;
+
+      color: #444;
+
+      font-size: 11px;
+
+      margin-bottom: 12px;
+
+      letter-spacing: 2px;
+    }
+
+    .input-wrap {
+      display: flex;
+
+      border: 2px solid #000;
+
+      background: #fff;
+    }
+
+    .input-wrap input {
+      flex: 1;
+
+      border: none;
+
+      outline: none;
+
+      padding: 16px;
+
+      font-size: 34px;
+
+      font-family: "Oswald", sans-serif;
+    }
+
+    .input-wrap button {
+      width: 80px;
+
+      border: none;
+
+      background: #111;
+
+      color: #d9ff00;
+
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      margin-top: 20px;
+
+      width: 100%;
+
+      height: 64px;
+      font-size: 17px;
+      letter-spacing: 3px;
+
+      border: none;
+
+      background: #111;
+
+      color: #d9ff00;
+
+      font-family: "Oswald", sans-serif;
+
+      cursor: pointer;
+
+      transition: 0.35s;
+    }
+
+    .confirm-btn:hover {
+      background: #222;
+
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================
+   REWARD PANEL
+========================================================= */
+
+    .reward-box {
+      border: 2px dashed rgba(0, 0, 0, 0.35);
+
+      padding: 25px;
+    }
+
+    .reward-box span {
+      color: #777;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+    }
+
+    .reward-box h2 {
+      margin: 16px 0;
+
+      color: #111;
+
+      font-size: 52px;
+    }
+
+    .reward-box p {
+      color: #666;
+
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+   MOBILE
+========================================================= */
+
+    @media (max-width: 950px) {
+      .terminal {
+        width: 94%;
+      }
+
+      .stake-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .terminal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stake-title {
+        font-size: 72px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stake-title {
+        font-size: 54px;
+      }
+
+      .stake-sub {
+        font-size: 15px;
+      }
+
+      .stat h3 {
+        font-size: 28px;
+      }
+
+      .terminal-top {
+        flex-direction: column;
+
+        gap: 20px;
+      }
+
+      .balance {
+        text-align: left;
+      }
+    }
+
+    /* =========================================================
+   POOLS
+========================================================= */
+
+    .pool-section {
+      position: relative;
+
+      z-index: 20;
+
+      padding: 130px 0 140px;
+
+      background: #000;
+    }
+
+    .pool-title {
+      width: 1200px;
+
+      margin: 0 auto 55px;
+    }
+
+    .pool-title h2 {
+      font-family: "Oswald", sans-serif;
+
+      font-size: 70px;
+
+      line-height: 1;
+
+      color: #fff;
+
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+   GRID
+========================================================= */
+
+    .pool-grid {
+      width: 1200px;
+
+      margin: auto;
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 28px;
+    }
+
+    /* =========================================================
+   CARD
+========================================================= */
+
+    .pool-card {
+      position: relative;
+
+      background: #050505;
+
+      border: 1px solid rgba(255, 255, 255, 0.08);
+
+      padding: 34px;
+
+      min-height: 370px;
+
+      transition: 0.45s;
+
+      overflow: hidden;
+    }
+
+    .pool-card:hover {
+      transform: translateY(-12px);
+
+      border-color: #d9ff00;
+
+      box-shadow: 0 0 35px rgba(217, 255, 0, 0.16);
+    }
+
+    /* =========================================================
+   FEATURED
+========================================================= */
+
+    .pool-card.featured {
+      background: rgba(217, 255, 0, 0.08);
+
+      border: 1px solid #d9ff00;
+    }
+
+    .featured-tag {
+      display: inline-block;
+
+      padding: 5px 10px;
+
+      background: #d9ff00;
+
+      color: #000;
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      margin-bottom: 22px;
+    }
+
+    /* =========================================================
+   TEXT
+========================================================= */
+
+    .pool-lock {
+      display: block;
+
+      color: #777;
+
+      font-size: 10px;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 16px;
+    }
+
+    .pool-card h3 {
+      font-family: "Oswald", sans-serif;
+
+      font-size: 42px;
+
+      line-height: 1;
+
+      color: #fff;
+
+      margin-bottom: 28px;
+    }
+
+    .pool-apy {
+      font-family: "Oswald", sans-serif;
+
+      font-size: 78px;
+
+      color: #d9ff00;
+
+      margin-bottom: 6px;
+    }
+
+    .pool-small {
+      color: #777;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+    }
+
+    .pool-divider {
+      width: 100%;
+
+      height: 1px;
+
+      background: rgba(255, 255, 255, 0.08);
+
+      margin: 26px 0;
+    }
+
+    .pool-card p {
+      color: #999;
+
+      font-size: 13px;
+
+      letter-spacing: 1px;
+    }
+
+    /* =========================================================
+   BUTTON
+========================================================= */
+
+    .pool-btn {
+      margin-top: 32px;
+
+      width: 100%;
+
+      height: 48px;
+      font-size: 13px;
+
+      background: #111;
+
+      color: #d9ff00;
+
+      border: 1px solid rgba(217, 255, 0, 0.35);
+
+      cursor: pointer;
+
+      font-family: "Oswald", sans-serif;
+
+      letter-spacing: 2px;
+
+      transition: 0.35s;
+    }
+
+    .pool-btn:hover {
+      background: #d9ff00;
+
+      color: #000;
+
+      box-shadow: 0 0 25px rgba(217, 255, 0, 0.35);
+    }
+
+    /* =========================================================
+   FEATURED HOVER
+========================================================= */
+
+    .pool-card.featured:hover {
+      background: rgba(217, 255, 0, 0.13);
+
+      box-shadow: 0 0 55px rgba(217, 255, 0, 0.3);
+    }
+
+    /* =========================================================
+   RESPONSIVE
+========================================================= */
+
+    @media (max-width: 1250px) {
+
+      .pool-grid,
+      .pool-title {
+        width: 94%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .pool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pool-title h2 {
+        font-size: 56px;
+      }
+
+      .pool-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pool-title {
+        margin-bottom: 35px;
+      }
+
+      .pool-title h2 {
+        font-size: 42px;
+      }
+
+      .pool-card {
+        padding: 24px;
+      }
+
+      .pool-card h3 {
+        font-size: 32px;
+      }
+
+      .pool-apy {
+        font-size: 48px;
+      }
+    }
+
+    .pool-card.featured {
+      box-shadow: 0 0 35px rgba(217, 255, 0, 0.18);
+
+      animation: featureGlow 3s infinite;
+    }
+
+    @keyframes featureGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(217, 255, 0, 0.12);
+      }
+
+      50% {
+        box-shadow: 0 0 45px rgba(217, 255, 0, 0.32);
+      }
+    }
+
+    .pool-card:hover {
+      transform: translateY(-15px) scale(1.03);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+  <!-- CUSTOM CURSOR -->
+  <div id="cRing"></div>
+  <div id="cDot"></div>
+  <div class="scanlines"></div>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header id="nav">
+    <div class="nav-wrap">
+      <a href="index.html" class="nav-logo">$VOID</a>
+      <nav class="nav-links" id="navLinks">
+        <!-- <a href="#" class="nl">TOKENOMICS</a> -->
+        <a href="roadmap.html" class="nl">ROADMAP</a>
+        <a href="whitepaper.html" class="nl">WHITEPAPER</a>
+        <a href="team.html" class="nl">TEAM</a>
+        <a href="faq.html" class="nl">FAQ</a>
+        <a href="staking.html" class="nl">STAKING</a>
+      </nav>
+      <a href="contact.html" class="btn-connect" id="connectBtn">
+    CONNECT
+</a>
+      <button class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile dropdown -->
+    <div class="mobile-drop closed" id="mobileDrop">
+      <a href="index.html" class="mdl">HOME</a>
+      <!-- <a href="#" class="mdl">TOKENOMICS</a> -->
+      <a href="roadmap.html" class="mdl">ROADMAP</a>
+      <a href="whitepaper.html" class="mdl">WHITEPAPER</a>
+      <a href="team.html" class="mdl">TEAM</a>
+      <a href="faq.html" class="mdl">FAQ</a>
+      <a href="staking.html" class="mdl">STAKING</a>
+      <a href="contact.html" class="btn-connect" id="connectBtn">
+    CONNECT
+</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <!-- ========================================================= -->
+  <!-- MAIN -->
+  <!-- ========================================================= -->
+
+  <main class="main-wrap">
+    <!-- ========================================================= -->
+    <!-- HERO -->
+    <!-- ========================================================= -->
+
+    <section class="stake-hero">
+      <p class="stake-label">// STAKING</p>
+
+      <h1 class="stake-title glitch" data-text="LOCKED IN">LOCKED IN</h1>
+
+      <p class="stake-sub">
+        Stake $VOID. Earn $VOID. Lose touch with reality.
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STATS -->
+    <!-- ========================================================= -->
+
+    <section class="stake-stats">
+      <div class="stat">
+        <span class="stat-top"> TVL </span>
+
+        <h3 class="counter" data-value="12.4">$12.4M</h3>
+      </div>
+
+      <div class="stat">
+        <span class="stat-top"> STAKERS </span>
+
+        <h3 class="counter" data-value="8420">8,420</h3>
+      </div>
+
+      <div class="stat">
+        <span class="stat-top"> AVG APY </span>
+
+        <h3 class="counter" data-value="219">219%</h3>
+      </div>
+
+      <div class="stat">
+        <span class="stat-top"> TOTAL PAID </span>
+
+        <h3 class="counter" data-value="2.1">2.1M $VOID</h3>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TERMINAL -->
+    <!-- ========================================================= -->
+
+    <section class="terminal-area">
+      <div class="terminal">
+        <div class="terminal-top">
+          <div>
+            <h2>STAKING TERMINAL</h2>
+
+            <p>Earn 420.69% APY (trust me bro)</p>
+          </div>
+
+          <div class="balance">
+            <span> YOUR BALANCE </span>
+
+            <h3>0 $VOID</h3>
+          </div>
+        </div>
+
+        <!-- tabs -->
+
+        <div class="stake-tabs">
+          <button class="tab active">STAKE</button>
+
+          <button class="tab">UNSTAKE</button>
+        </div>
+
+        <!-- content -->
+
+        <div class="terminal-grid">
+          <!-- left -->
+
+          <div class="stake-box">
+            <label> AMOUNT TO STAKE </label>
+
+            <div class="input-wrap">
+              <input type="number" id="stakeInput" placeholder="0.00" />
+
+              <button>MAX</button>
+            </div>
+
+            <button class="confirm-btn">CONFIRM STAKE</button>
+          </div>
+
+          <!-- right -->
+
+          <div class="reward-box">
+            <span> ESTIMATED ANNUAL REWARDS </span>
+
+            <h2 id="rewardValue">+0.00 $VOID</h2>
+
+            <p>
+              *Subject to market volatility, vibes, and the will of the memes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- POOLS -->
+    <!-- ========================================================= -->
+
+    <section class="pool-section">
+      <div class="pool-title">
+        <h2>POOLS</h2>
+      </div>
+
+      <div class="pool-grid">
+        <!-- FLEXIBLE -->
+
+        <div class="pool-card">
+          <span class="pool-lock"> NO LOCK </span>
+
+          <h3>FLEXIBLE</h3>
+
+          <div class="pool-apy">69.42%</div>
+
+          <span class="pool-small"> APY </span>
+
+          <div class="pool-divider"></div>
+
+          <p>MIN: 100 $VOID</p>
+
+          <button class="pool-btn">STAKE NOW</button>
+        </div>
+
+        <!-- 30 DAYS -->
+
+        <div class="pool-card">
+          <span class="pool-lock"> 30 DAY LOCK </span>
+
+          <h3>30 DAYS</h3>
+
+          <div class="pool-apy">169.42%</div>
+
+          <span class="pool-small"> APY </span>
+
+          <div class="pool-divider"></div>
+
+          <p>MIN: 1,000 $VOID</p>
+
+          <button class="pool-btn">STAKE NOW</button>
+        </div>
+
+        <!-- DIAMOND -->
+
+        <div class="pool-card featured">
+          <div class="featured-tag">MOST DEGEN</div>
+
+          <span class="pool-lock"> 365 DAY LOCK </span>
+
+          <h3>DIAMOND HANDS</h3>
+
+          <div class="pool-apy">420.69%</div>
+
+          <span class="pool-small"> APY </span>
+
+          <div class="pool-divider"></div>
+
+          <p>MIN: 10,000 $VOID</p>
+
+          <button class="pool-btn">STAKE NOW</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-in">
+      <div class="ft-logo">$VOID</div>
+      <ul class="ft-ul">
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">Contract</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    /* TICKER */
+    const T = [
+      "$VOID IS LIVE",
+      "MARKET CAP: $69M",
+      "LIQUIDITY LOCKED",
+      "0% TAXES",
+      "420.69% APY",
+      "NOT FINANCIAL ADVICE",
+    ];
+    const tr = document.getElementById("ticker");
+    const row = [...T, ...T, ...T, ...T]
+      .map(
+        (t) =>
+          `<span class="tick-item">${t}<span class="tick-dot"></span></span>`,
+      )
+      .join("");
+    tr.innerHTML = row + row;
+
+    const burger = document.getElementById("burger");
+    const mobile = document.getElementById("mobileDrop");
+
+    burger.addEventListener("click", () => {
+      burger.classList.toggle("open");
+      mobile.classList.toggle("closed");
+    });
+
+    /* ===========================
+CUSTOM CURSOR
+=========================== */
+
+    const ring = document.getElementById("cRing");
+    const dot = document.getElementById("cDot");
+
+    if (window.innerWidth > 768) {
+      let mx = window.innerWidth / 2;
+      let my = window.innerHeight / 2;
+
+      let rx = mx;
+      let ry = my;
+
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+      });
+
+      function animateCursor() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+    }
+
+
+ 
+    /* =========================================================
+ FAQ STAGGER
+========================================================= */
+
+    gsap.utils.toArray(".faq-item").forEach((item, i) => {
+      gsap.from(item, {
+        opacity: 0,
+
+        y: 50,
+
+        duration: 0.8,
+
+        delay: i * 0.08,
+
+        ease: "power3.out",
+
+        scrollTrigger: {
+          trigger: item,
+          start: "top 90%",
+        },
+      });
+    });
+
+    /* =========================================================
+ ACCORDION
+========================================================= */
+
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const head = item.querySelector(".faq-head");
+
+      head.addEventListener("click", () => {
+        const active = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach((f) => {
+          f.classList.remove("active");
+        });
+
+        if (!active) {
+          item.classList.add("active");
+        }
+      });
+    });
+
+    /* =========================================================
+ FAQ HOVER
+========================================================= */
+
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        gsap.to(item, {
+          x: 8,
+
+          duration: 0.25,
+
+          boxShadow: "0 0 30px rgba(217,255,0,.20)",
+        });
+      });
+
+      item.addEventListener("mouseleave", () => {
+        gsap.to(item, {
+          x: 0,
+
+          duration: 0.25,
+
+          boxShadow: "0 0 0 rgba(0,0,0,0)",
+        });
+      });
+    });
+
+    /* =========================================================
+ FLOATING COINS
+========================================================= */
+
+    gsap.to("#coinLeft", {
+      y: -20,
+
+      rotation: 12,
+
+      duration: 6,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    gsap.to("#coinRightTop", {
+      y: 18,
+
+      rotation: -12,
+
+      duration: 7,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    gsap.to("#coinRightBottom", {
+      y: -15,
+
+      rotation: 10,
+
+      duration: 8,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    /* =========================================================
+ MOUSE PARALLAX
+========================================================= */
+
+    document.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 35;
+      const y = (e.clientY / window.innerHeight - 0.5) * 25;
+
+      gsap.to("#coinLeft", {
+        x: x,
+        y: y,
+        duration: 1,
+      });
+
+      gsap.to("#coinRightTop", {
+        x: -x,
+        y: -y,
+        duration: 1,
+      });
+
+      gsap.to("#coinRightBottom", {
+        x: -x * 0.7,
+        y: y * 0.7,
+        duration: 1,
+      });
+    });
+
+    /* ==========================================
+ STAKING PAGE
+========================================== */
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ==========================================
+ PAGE LOAD
+========================================== */
+
+    const stakingTL = gsap.timeline();
+
+    stakingTL
+      .from(".stake-label", {
+        y: 20,
+        opacity: 0,
+        duration: 0.5,
+      })
+      .from(
+        ".stake-title",
+        {
+          y: 80,
+          opacity: 0,
+          duration: 1,
+          ease: "power4.out",
+        },
+        "-=0.2",
+      )
+      .from(
+        ".stake-sub",
+        {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+        },
+        "-=0.6",
+      )
+      .from(
+        ".stake-stats .stat",
+        {
+          y: 40,
+          opacity: 0,
+          stagger: 0.15,
+        },
+        "-=0.4",
+      );
+
+    tl.from(".stake-label", {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+    })
+
+      .from(
+        ".stake-title",
+        {
+          y: 80,
+          opacity: 0,
+          duration: 1,
+          ease: "power4.out",
+        },
+        "-=0.2",
+      )
+
+      .from(
+        ".stake-sub",
+        {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+        },
+        "-=0.6",
+      )
+
+      .from(
+        ".stake-stats .stat",
+        {
+          y: 40,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+        },
+        "-=0.4",
+      );
+
+    gsap.from(".terminal", {
+      scale: 0.82,
+      opacity: 0,
+      rotationX: 12,
+      y: 120,
+      duration: 1.3,
+      ease: "power4.out",
+    });
+
+    /* ==========================================
+ COUNTERS
+========================================== */
+
+    document.querySelectorAll(".counter").forEach((counter) => {
+      const end = parseFloat(counter.dataset.value);
+
+      gsap.fromTo(
+        counter,
+        {
+          value: 0,
+        },
+        {
+          value: end,
+          duration: 2.5,
+          ease: "power2.out",
+
+          onUpdate: function () {
+            const v = this.targets()[0].value;
+
+            if (counter.dataset.value === "8420") {
+              counter.innerHTML = Math.floor(v).toLocaleString();
+            } else if (counter.dataset.value === "219") {
+              counter.innerHTML = Math.floor(v) + "%";
+            } else if (counter.dataset.value === "12.4") {
+              counter.innerHTML = "$" + v.toFixed(1) + "M";
+            } else {
+              counter.innerHTML = v.toFixed(1) + "M";
+            }
+          },
+        },
+      );
+    });
+
+    /* ==========================================
+ FLOATING COINS
+========================================== */
+
+    gsap.to("#coinLeft", {
+      y: -18,
+
+      rotation: 15,
+
+      duration: 6,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    gsap.to("#coinRightTop", {
+      y: 18,
+
+      rotation: -10,
+
+      duration: 7,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    gsap.to("#coinRightBottom", {
+      y: -15,
+
+      rotation: 12,
+
+      duration: 8,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    /* ==========================================
+ PARALLAX
+========================================== */
+
+    document.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 35;
+      const y = (e.clientY / window.innerHeight - 0.5) * 25;
+
+      gsap.to("#coinLeft", {
+        x,
+        y,
+        duration: 1,
+      });
+
+      gsap.to("#coinRightTop", {
+        x: -x,
+        y: -y,
+        duration: 1,
+      });
+
+      gsap.to("#coinRightBottom", {
+        x: -x * 0.6,
+        y: y * 0.6,
+        duration: 1,
+      });
+    });
+
+    /* ==========================================
+ TERMINAL
+========================================== */
+
+    gsap.from(".terminal", {
+      scrollTrigger: {
+        trigger: ".terminal",
+        start: "top 80%",
+      },
+
+      y: 120,
+      opacity: 0,
+      duration: 1,
+    });
+
+    /* ==========================================
+ POOLS
+========================================== */
+
+    gsap.utils.toArray(".pool-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 100,
+
+        opacity: 0,
+
+        duration: 1,
+
+        delay: i * 0.18,
+
+        ease: "power4.out",
+
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+        },
+      });
+    });
+
+    /* ==========================================
+ POOL HOVER
+========================================== */
+
+    document.querySelectorAll(".pool-card").forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, {
+          y: -12,
+
+          scale: 1.02,
+
+          duration: 0.35,
+
+          boxShadow: "0 0 40px rgba(217,255,0,.22)",
+        });
+      });
+
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, {
+          y: 0,
+
+          scale: 1,
+
+          duration: 0.35,
+
+          boxShadow: "0 0 0 rgba(0,0,0,0)",
+        });
+      });
+    });
+
+    /* ==========================================
+ TAB SWITCH
+========================================== */
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => {
+          t.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+      });
+    });
+
+    /* ==========================================
+ REWARD CALCULATOR
+========================================== */
+
+    const input = document.getElementById("stakeInput");
+    const reward = document.getElementById("rewardValue");
+
+    if (input) {
+      input.addEventListener("input", () => {
+        const amount = parseFloat(input.value) || 0;
+
+        const earn = (amount * 4.2069).toFixed(2);
+
+        reward.innerHTML = "+" + earn + " $VOID";
+      });
+    }
+
+    /* ==========================================
+ BUTTON PULSE
+========================================== */
+
+    gsap.to(".confirm-btn", {
+      boxShadow: "0 0 28px rgba(217,255,0,.35)",
+
+      duration: 1.5,
+
+      repeat: -1,
+
+      yoyo: true,
+    });
+
+    gsap.to(".terminal", {
+      y: -8,
+
+      duration: 4,
+
+      repeat: -1,
+
+      yoyo: true,
+
+      ease: "sine.inOut",
+    });
+
+    gsap.to(".terminal-area", {
+      backgroundColor: "#e3ff00",
+
+      duration: 3,
+
+      repeat: -1,
+
+      yoyo: true,
+    });
+    gsap.to(".stake-stats", {
+    scrollTrigger: {
+        trigger: ".stake-stats",
+        start: "top 80%"
+    },
+    onStart: () => {
+        document.querySelector(".stake-stats").classList.add("animate-line");
+    }
+});
+  </script>
+  <script src="js/staking.js"></script>
+</body>
+
+</html>
